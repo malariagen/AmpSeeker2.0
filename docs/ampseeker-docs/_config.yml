@@ -4,6 +4,7 @@
 title: AmpSeeker-documentation
 author: MalariaGEN Vector Observatory
 copyright: "2026"
+version: "2.0"
 logo: logo.png
 
 # Force re-execution of notebooks on each build.
