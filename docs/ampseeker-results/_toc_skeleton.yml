@@ -6,7 +6,7 @@ parts:
   - file: notebooks/run-information
 - caption: Quality control
   chapters:
-  - file: notebooks/read-quality
+  # - file: notebooks/read-quality  # disabled: its links don't resolve in the built site
   - file: notebooks/sample-quality-control
 - caption: Results
   chapters:

@@ -362,7 +362,8 @@ workflow AmpSeeker {
         docs_snp_df = snp_dataframe.docs_nb, docs_sample_quality_control = sample_quality_control.docs_nb,
         docs_coverage = coverage.docs_nb, docs_pop_structure = population_structure.docs_nb,
         docs_af = allele_frequencies.docs_nb, docs_sample_map = sample_map.docs_nb,
-        docs_genetic_diversity = genetic_diversity.docs_nb, docs_read_quality = read_qc.docs_nb,
+        docs_genetic_diversity = genetic_diversity.docs_nb,
+        # docs_read_quality = read_qc.docs_nb,  # read-quality page disabled
         docs_reads_per_well = reads_per_well.docs_nb,
         docs_species_id = species_id.docs_nb, docs_kdr_analysis = kdr_analysis.docs_nb,
         run_information_results_tar = run_information.results_tar,
@@ -2031,7 +2032,7 @@ task build_report {
     File? docs_af
     File? docs_sample_map
     File? docs_genetic_diversity
-    File docs_read_quality
+    # File docs_read_quality  # read-quality page disabled
     File? docs_reads_per_well
     File? docs_species_id
     File? docs_kdr_analysis
@@ -2098,7 +2099,9 @@ task build_report {
     cp ~{docs_run_info} docs/ampseeker-results/notebooks/run-information.ipynb
     cp ~{docs_snp_df} docs/ampseeker-results/notebooks/snp-dataframe.ipynb
     cp ~{docs_sample_quality_control} docs/ampseeker-results/notebooks/sample-quality-control.ipynb
-    cp ~{docs_read_quality} docs/ampseeker-results/notebooks/read-quality.ipynb
+    # read-quality page disabled. To restore, change [docs_read_quality] back to the
+    # WDL placeholder (tilde + braces); WDL interpolates placeholders even in comments.
+    # cp [docs_read_quality] docs/ampseeker-results/notebooks/read-quality.ipynb
     [ -n "~{if defined(docs_run_statistics) then docs_run_statistics else ''}" ] && cp ~{docs_run_statistics} docs/ampseeker-results/notebooks/run-statistics.ipynb || true
     [ -n "~{if defined(docs_reads_per_well) then docs_reads_per_well else ''}" ] && cp ~{docs_reads_per_well} docs/ampseeker-results/notebooks/reads-per-well.ipynb || true
     [ -n "~{if defined(docs_coverage) then docs_coverage else ''}" ] && cp ~{docs_coverage} docs/ampseeker-results/notebooks/coverage.ipynb || true
