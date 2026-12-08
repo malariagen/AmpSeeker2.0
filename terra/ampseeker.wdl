@@ -642,7 +642,7 @@ PYEOF
     File index1_reads = "out/I1_combined.fastq.gz"
     File index2_reads = "out/I2_combined.fastq.gz"
     File stats_json = "out/Stats.json"
-    File demultiplex_stats = "out/DemultiplexingStats.xml"
+    File demultiplex_stats_xml = "out/DemultiplexingStats.xml"
   }
   runtime {
     docker: docker
