@@ -1469,7 +1469,7 @@ task run_statistics {
     python3 -m pip install --no-cache-dir --upgrade kaleido
     kaleido_get_chrome
     papermill /opt/AmpSeeker/workflow/notebooks/run-statistics.ipynb run-statistics.ipynb -k AmpSeq_python \
-      -p plate_info ~{plate_info} -p metadata_path ~{metadata} -p cohort_cols "~{sep="," cohort_columns}" -p wkdir "."
+      -p plate_info ~{if plate_info then "True" else "False"} -p metadata_path ~{metadata} -p cohort_cols "~{sep="," cohort_columns}" -p wkdir "."
 
     python3 /opt/AmpSeeker/workflow/notebooks/save_pdfs.py
     tar -czf run_statistics_results.tar.gz results
@@ -1537,7 +1537,7 @@ task read_qc {
     set -euo pipefail
     mkdir -p workflow && ln -s /opt/AmpSeeker/workflow/lib workflow/lib
     papermill /opt/AmpSeeker/workflow/notebooks/read-quality.ipynb read-quality.ipynb -k AmpSeq_python \
-      -p metadata_path ~{metadata} -p index_read_qc ~{index_read_qc} -p multiqc ~{multiqc} -p wkdir "." -p link_base ".."
+      -p metadata_path ~{metadata} -p index_read_qc ~{if index_read_qc then "True" else "False"} -p multiqc ~{if multiqc then "True" else "False"} -p wkdir "." -p link_base ".."
 
     mkdir -p results
     tar -czf read_qc_results.tar.gz results
@@ -2120,7 +2120,7 @@ task build_report {
     fi
 
     papermill /opt/AmpSeeker/workflow/notebooks/process-toc.ipynb process-toc.ipynb -k AmpSeq_python \
-      -p wkdir "." -p bcl_convert ~{from_bcl} -p panel "~{panel}" -p plate_info ~{plate_info}
+      -p wkdir "." -p bcl_convert ~{if from_bcl then "True" else "False"} -p panel "~{panel}" -p plate_info ~{if plate_info then "True" else "False"}
 
     papermill /opt/AmpSeeker/workflow/notebooks/process-notebooks.ipynb process-notebooks.ipynb -k AmpSeq_python \
       -p wkdir "." -p panel "~{panel}"
