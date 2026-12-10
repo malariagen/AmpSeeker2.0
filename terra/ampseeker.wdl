@@ -8,7 +8,7 @@ version 1.0
 workflow AmpSeeker {
   input {
     # ---- containers --------------------------------------
-    String ampseeker_docker = "katiebarr/ampseeker_dev:html-test-v0.2"
+    String ampseeker_docker = "katiebarr/ampseeker_dev:html-test-fix-links"
     String bcl2fastq_docker = "gcr.io/malariagen-jupyterhub/malariagen-pipelines/bcl2fastq:v2.20"
     String clair3_docker    = "hkubal/clair3:latest"
     # ---- run identity -----------------------------------------------------
