@@ -2,7 +2,7 @@
 # Learn more at https://jupyterbook.org/customize/config.html
 
 title: AmpSeeker results book
-author: MalariaGEN Vector Observatory
+author: Vector Observatory
 logo: logo-results.png
 
 # Force re-execution of notebooks on each build.
