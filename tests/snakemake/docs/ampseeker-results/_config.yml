@@ -2,7 +2,7 @@
 # Learn more at https://jupyterbook.org/customize/config.html
 
 title: AmpSeeker results book
-author: Sanjay Curtis Nagi
+author: MalariaGEN Vector Observatory
 logo: logo-results.png
 
 # Force re-execution of notebooks on each build.
@@ -25,7 +25,7 @@ sphinx:
   
 # Information about where the book exists on the web
 repository:
-  url: https://github.com/sanjaynagi/agvampir002  # Online location of your book
+  url: https://github.com/malariagen/AmpSeeker2.0  # Online location of your book
   path_to_book:   # Optional path to your book, relative to the repository root
   branch: main  # Which branch of the repository should be used when creating links (optional)
 
@@ -44,7 +44,7 @@ html:
   use_repository_button: true
   comments:
     utterances:
-        repo: 'sanjaynagi/ampseeker'
+        repo: 'malariagen/AmpSeeker2.0'
         issue-term: 'pathname'
         label: 'comment'
         theme: 'github-light'

@@ -1,5 +1,5 @@
 # Ampseeker2.0
-Ampseeker code modified to be integrated into terra. The original workflow guidelines and documentation ca be accessed in https://sanjaynagi.github.io/AmpSeeker/. 
+Ampseeker code modified to be integrated into terra. The original workflow guidelines and documentation can be accessed in https://sanjaynagi.github.io/AmpSeeker/. 
 
 <div align="center">
 

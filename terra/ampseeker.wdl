@@ -1,7 +1,7 @@
 version 1.0
 
 ## =========================================================================
-## AmpSeeker (https://github.com/sanjaynagi/AmpSeeker) — WDL translation
+## AmpSeeker (https://github.com/malariagen/AmpSeeker2.0) — WDL translation
 ## Version: 2.0
 ## =========================================================================
 
