@@ -3,7 +3,7 @@ Ampseeker code modified to be integrated into terra. The original workflow guide
 
 <div align="center">
 
-[<img src="https://raw.githubusercontent.com/sanjaynagi/AmpSeeker/main/docs/ampseeker-docs/logo.png" width="400"/>](https://raw.githubusercontent.com/sanjaynagi/AmpSeeker/main/docs/ampseeker-docs/logo.png)   
+[<img src="https://github.com/malariagen/AmpSeeker2.0/blob/master/docs/ampseeker-docs/logo.png?raw=true" width="400"/>](https://github.com/malariagen/AmpSeeker2.0/blob/master/docs/ampseeker-docs/logo.png)   
 
 
 </div>
