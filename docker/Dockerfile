@@ -57,7 +57,7 @@ RUN pip install --no-cache-dir \
     rm /tmp/requirements.txt
 
 
-COPY docker/fastplong /usr/local/bin/fastplong
+COPY fastplong /usr/local/bin/fastplong
 RUN chmod +x /usr/local/bin/fastplong && fastplong --version
 
 # Install kaleido and plotly (kaleido v1.x — no scope API)
