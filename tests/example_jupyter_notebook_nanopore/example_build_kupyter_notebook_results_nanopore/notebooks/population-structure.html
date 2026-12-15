@@ -1,0 +1,675 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Population structure &#8212; AmpSeeker results book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script kind="utterances">
+
+    var commentsRunWhenDOMLoaded = cb => {
+    if (document.readyState != 'loading') {
+        cb()
+    } else if (document.addEventListener) {
+        document.addEventListener('DOMContentLoaded', cb)
+    } else {
+        document.attachEvent('onreadystatechange', function() {
+        if (document.readyState == 'complete') cb()
+        })
+    }
+}
+
+var addUtterances = () => {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = "https://utteranc.es/client.js";
+    script.async = "async";
+
+    script.setAttribute("repo", "sanjaynagi/ampseeker");
+    script.setAttribute("issue-term", "pathname");
+    script.setAttribute("theme", "github-light");
+    script.setAttribute("label", "comment");
+    script.setAttribute("crossorigin", "anonymous");
+
+    sections = document.querySelectorAll("div.section");
+    if (sections !== null) {
+        section = sections[sections.length-1];
+        section.appendChild(script);
+    }
+}
+commentsRunWhenDOMLoaded(addUtterances);
+</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/population-structure';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="SNP data" href="snp-dataframe.html" />
+    <link rel="prev" title="Coverage" href="coverage.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-results.png" class="logo__image only-light" alt="AmpSeeker results book - Home"/>
+    <img src="../_static/logo-results.png" class="logo__image only-dark pst-js-only" alt="AmpSeeker results book - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    AmpSeeker
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sequencing and workflow</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="run-information.html">Run information</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Quality control</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="read-quality.html">Read quality</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sample-quality-control.html">Sample quality control</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Results</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="coverage.html">Coverage</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Population structure</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="snp-dataframe.html">SNP data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="genetic-diversity.html">Genetic diversity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="allele-frequencies.html">Plotting allele frequencies</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/sanjaynagi/agvampir002" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/sanjaynagi/agvampir002/issues/new?title=Issue%20on%20page%20%2Fnotebooks/population-structure.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/notebooks/population-structure.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Population structure</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Population structure</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variance-explained">Variance explained</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pca">PCA</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#njt">NJT</a></li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="cell tag_remove-input docutils container">
+</div>
+<div class="cell tag_parameters tag_remove-input docutils container">
+</div>
+<div class="cell tag_injected-parameters docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Parameters</span>
+<span class="n">wkdir</span> <span class="o">=</span> <span class="s2">"."</span>
+<span class="n">platform</span> <span class="o">=</span> <span class="s2">"nanopore"</span>
+<span class="n">metadata_path</span> <span class="o">=</span> <span class="s2">"/mnt/disks/cromwell_root/fc-secure-5df0cc1b-3fa9-4c8b-bcbe-db6e6528ff92/submissions/99479b5e-d175-4213-afe1-d51981b8bc00/AmpSeeker/2a28a629-d521-423e-92e9-1051e96620b1/call-sample_quality_control/results/config/metadata.qcpass.tsv"</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="s2">"LINEUP_Ghana_nanopore"</span>
+<span class="n">vcf_path</span> <span class="o">=</span> <span class="s2">"/mnt/disks/cromwell_root/fc-secure-5df0cc1b-3fa9-4c8b-bcbe-db6e6528ff92/submissions/99479b5e-d175-4213-afe1-d51981b8bc00/AmpSeeker/2a28a629-d521-423e-92e9-1051e96620b1/call-snp_eff_amplicons/LINEUP_Ghana_nanopore.annot.vcf"</span>
+<span class="n">cohort_cols</span> <span class="o">=</span> <span class="s2">"location"</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_remove-input docutils container">
+</div>
+<section id="population-structure">
+<h1>Population structure<a class="headerlink" href="#population-structure" title="Link to this heading">#</a></h1>
+<p>In this notebook, we run a principal components analysis and build a neighbour joining tree on the amplicon sequencing variant data. For the PCA, we will plot PC1 v PC2 and PC3 v PC4, and the variance explained by the model.</p>
+<section id="variance-explained">
+<h2>Variance explained<a class="headerlink" href="#variance-explained" title="Link to this heading">#</a></h2>
+<p>The variance explained shows the proportion of total variance in the dataset that is captured by each principal component. Higher values indicate more informative components. As a general rule of thumb, when the variance explained for each PC begins to flatten out, that is when the PCs are no longer informative.</p>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Saved: population-structure_figure_1
+</pre></div>
+</div>
+<div class="output text_html"><div style="height:250px; width:600px;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.7.0.min.js" integrity="sha256-jvTGqxNp8AGWEcvNLVuKr+8j5dGe9Yw51LQkmDH+IYA=" crossorigin="anonymous"></script>                <div id="fbdc03c6-8ea6-47cd-be0c-5582bebd130e" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("fbdc03c6-8ea6-47cd-be0c-5582bebd130e")) {                    Plotly.newPlot(                        "fbdc03c6-8ea6-47cd-be0c-5582bebd130e",                        [{"hovertemplate":"variable=0\u003cbr\u003ePrincipal Component=%{x}\u003cbr\u003eVariance Explained=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"0","marker":{"color":"#1F77B4","pattern":{"shape":""}},"name":"0","orientation":"v","showlegend":true,"textposition":"auto","x":{"dtype":"i1","bdata":"AAECAw=="},"xaxis":"x","y":{"dtype":"f4","bdata":"qJQ0P\u002fRdkT304hU9fuTwPA=="},"yaxis":"y","type":"bar"}],                        {"barmode":"relative","height":250,"legend":{"title":{"text":"variable"},"tracegroupgap":0},"margin":{"t":60},"showlegend":false,"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"rgb(36,36,36)"},"error_y":{"color":"rgb(36,36,36)"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"rgb(36,36,36)","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"rgb(36,36,36)"},"baxis":{"endlinecolor":"rgb(36,36,36)","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"rgb(36,36,36)"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"histogram2d"}],"histogram":[{"marker":{"line":{"color":"white","width":0.6}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"rgb(237,237,237)"},"line":{"color":"white"}},"header":{"fill":{"color":"rgb(217,217,217)"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"colorscale":{"diverging":[[0.0,"rgb(103,0,31)"],[0.1,"rgb(178,24,43)"],[0.2,"rgb(214,96,77)"],[0.3,"rgb(244,165,130)"],[0.4,"rgb(253,219,199)"],[0.5,"rgb(247,247,247)"],[0.6,"rgb(209,229,240)"],[0.7,"rgb(146,197,222)"],[0.8,"rgb(67,147,195)"],[0.9,"rgb(33,102,172)"],[1.0,"rgb(5,48,97)"]],"sequential":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"sequentialminus":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]]},"colorway":["#1F77B4","#FF7F0E","#2CA02C","#D62728","#9467BD","#8C564B","#E377C2","#7F7F7F","#BCBD22","#17BECF"],"font":{"color":"rgb(36,36,36)"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"bgcolor":"white","radialaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"yaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"zaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"}},"shapedefaults":{"fillcolor":"black","line":{"width":0},"opacity":0.3},"ternary":{"aaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"baxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"bgcolor":"white","caxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside","title":{"standoff":15},"zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"yaxis":{"automargin":true,"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside","title":{"standoff":15},"zeroline":false,"zerolinecolor":"rgb(36,36,36)"}}},"width":600,"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Principal Component"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Variance Explained"}}},                        {"responsive": true}                    )                };            </script>        </div></div></div>
+</div>
+</section>
+<section id="pca">
+<h2>PCA<a class="headerlink" href="#pca" title="Link to this heading">#</a></h2>
+<p>Principal Component Analysis (PCA) is a dimensionality reduction technique that transforms high-dimensional genetic data into a smaller set of uncorrelated variables (Reich et al., 2008). It helps visualize population structure and genetic relationships between samples.</p>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Saved: population-structure_figure_2
+</pre></div>
+</div>
+<div class="output text_html"><div style="height:500px; width:750px;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.7.0.min.js" integrity="sha256-jvTGqxNp8AGWEcvNLVuKr+8j5dGe9Yw51LQkmDH+IYA=" crossorigin="anonymous"></script>                <div id="553d1cdf-c8b9-4773-b316-cd7e8881a5e3" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("553d1cdf-c8b9-4773-b316-cd7e8881a5e3")) {                    Plotly.newPlot(                        "553d1cdf-c8b9-4773-b316-cd7e8881a5e3",                        [{"customdata":[["Uganda","LLINEUP_Ghana_17"],["Uganda","LLINEUP_Ghana_18"],["Uganda","LLINEUP_Ghana_25"],["Uganda","LLINEUP_Ghana_41"],["Uganda","LLINEUP_Ghana_42"],["Uganda","LLINEUP_Ghana_49"],["Uganda","LLINEUP_Ghana_50"],["Uganda","LLINEUP_Ghana_57"],["Uganda","LLINEUP_Ghana_65"],["Uganda","LLINEUP_Ghana_66"],["Uganda","LLINEUP_Ghana_73"],["Uganda","LLINEUP_Ghana_81"],["Uganda","LLINEUP_Ghana_09"],["Uganda","LLINEUP_Ghana_89"],["Uganda","LLINEUP_Ghana_10"]],"hovertemplate":"location=%{customdata[0]}\u003cbr\u003ePC1=%{x}\u003cbr\u003ePC2=%{y}\u003cbr\u003ePC3=%{z}\u003cbr\u003esample_id=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Uganda","marker":{"color":"#636EFA","symbol":"circle"},"mode":"markers","name":"Uganda","scene":"scene","showlegend":true,"x":{"dtype":"f4","bdata":"D0zIwNF7vcDA7tTAB+HMwGu32MBcZtXAf\u002fO9wF2PxsA6sNDAkOfMwFxm1cBrt9jAwe7UwFxm1cDgxtTA"},"y":{"dtype":"f4","bdata":"WCP4PdcuHT9YfYY+yhkUPmylYD5ahcg+LzM+P1+imDx5BsU+cDDbPluFyD5tpWA+rXyGPluFyD68cbQ+"},"z":{"dtype":"f4","bdata":"fuEjvbiRsD\u002fhKpA\u002f9Zn8P++4oT\u002f3Jb4\u002fzozePzyR0L6Gz0o\u002faLMnP\u002fYlvj\u002fsuKE\u002f3yqQP\u002fUlvj\u002fXNIw\u002f"},"type":"scatter3d"},{"customdata":[["Ghana","LLINEUP_Ghana_19"],["Ghana","LLINEUP_Ghana_20"],["Ghana","LLINEUP_Ghana_27"],["Ghana","LLINEUP_Ghana_28"],["Ghana","LLINEUP_Ghana_35"],["Ghana","LLINEUP_Ghana_36"],["Ghana","LLINEUP_Ghana_43"],["Ghana","LLINEUP_Ghana_44"],["Ghana","LLINEUP_Ghana_03"],["Ghana","LLINEUP_Ghana_52"],["Ghana","LLINEUP_Ghana_59"],["Ghana","LLINEUP_Ghana_60"],["Ghana","LLINEUP_Ghana_05"],["Ghana","LLINEUP_Ghana_67"],["Ghana","LLINEUP_Ghana_68"],["Ghana","LLINEUP_Ghana_75"],["Ghana","LLINEUP_Ghana_76"],["Ghana","LLINEUP_Ghana_82"],["Ghana","LLINEUP_Ghana_83"],["Ghana","LLINEUP_Ghana_84"],["Ghana","LLINEUP_Ghana_90"],["Ghana","LLINEUP_Ghana_91"],["Ghana","LLINEUP_Ghana_92"],["Ghana","LLINEUP_Ghana_11"],["Ghana","LLINEUP_Ghana_12"]],"hovertemplate":"location=%{customdata[0]}\u003cbr\u003ePC1=%{x}\u003cbr\u003ePC2=%{y}\u003cbr\u003ePC3=%{z}\u003cbr\u003esample_id=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Ghana","marker":{"color":"#EF553B","symbol":"circle"},"mode":"markers","name":"Ghana","scene":"scene","showlegend":true,"x":{"dtype":"f4","bdata":"37uswFgvk8A9zbtBigm8QcZyysCRhB3AAdOtwKdci8Cqc5K\u002fDRPMQd4EtcAKWldBEpyPQSdzxMBLlNNBBj\u002fKQbp6JsDPK8fAzXKwwNegg8BR8Z9B+YamwL80h8AKsYTAxEidwA=="},"y":{"dtype":"f4","bdata":"N1AXvcMqqz+bw7PASISPwLxlFL+8E0HA64rmPgWYVMBVTb7AuYHgvqPLXz\u002fVHVxB\u002f1cxQQzmCL\u002fwqTC9HG\u002fHPjDFwD+7YxY\u002f4bcbv6DjQEA1g+nAo2ANwEd8tr6EX0fAaz2tvg=="},"z":{"dtype":"f4","bdata":"qE4jvzZjVL8SeYi\u002fFidSwMC4Lj9xVnLAEkUuwLYp3r4SGmg\u002fnP0QvyNCgD+mlBfAp2grQMkMzr4u+Ts\u002fAtkswODZrUCg\u002fUu+\u002frwywNO8jz\u002fJOgNBhT0lwNfb38AlDyvAUYlJwA=="},"type":"scatter3d"}],                        {"height":500,"legend":{"title":{"text":"location"},"tracegroupgap":0},"scene":{"domain":{"x":[0.0,1.0],"y":[0.0,1.0]},"xaxis":{"title":{"text":"PC1"}},"yaxis":{"title":{"text":"PC2"}},"zaxis":{"title":{"text":"PC3"}}},"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"rgb(36,36,36)"},"error_y":{"color":"rgb(36,36,36)"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"rgb(36,36,36)","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"rgb(36,36,36)"},"baxis":{"endlinecolor":"rgb(36,36,36)","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"rgb(36,36,36)"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"histogram2d"}],"histogram":[{"marker":{"line":{"color":"white","width":0.6}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"rgb(237,237,237)"},"line":{"color":"white"}},"header":{"fill":{"color":"rgb(217,217,217)"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"colorscale":{"diverging":[[0.0,"rgb(103,0,31)"],[0.1,"rgb(178,24,43)"],[0.2,"rgb(214,96,77)"],[0.3,"rgb(244,165,130)"],[0.4,"rgb(253,219,199)"],[0.5,"rgb(247,247,247)"],[0.6,"rgb(209,229,240)"],[0.7,"rgb(146,197,222)"],[0.8,"rgb(67,147,195)"],[0.9,"rgb(33,102,172)"],[1.0,"rgb(5,48,97)"]],"sequential":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"sequentialminus":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]]},"colorway":["#1F77B4","#FF7F0E","#2CA02C","#D62728","#9467BD","#8C564B","#E377C2","#7F7F7F","#BCBD22","#17BECF"],"font":{"color":"rgb(36,36,36)"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"bgcolor":"white","radialaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"yaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"zaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"}},"shapedefaults":{"fillcolor":"black","line":{"width":0},"opacity":0.3},"ternary":{"aaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"baxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"bgcolor":"white","caxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside","title":{"standoff":15},"zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"yaxis":{"automargin":true,"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside","title":{"standoff":15},"zeroline":false,"zerolinecolor":"rgb(36,36,36)"}}},"title":{"text":"PCA LINEUP_Ghana_nanopore | PC1 vs PC2 vs PC3 coloured by location"},"width":750},                        {"responsive": true}                    )                };            </script>        </div></div></div>
+</div>
+</section>
+</section>
+<section id="njt">
+<h1>NJT<a class="headerlink" href="#njt" title="Link to this heading">#</a></h1>
+<p>Neighbor-Joining Tree (NJT) is a clustering method that reconstructs evolutionary relationships between samples based on genetic distances (Saitou &amp; Nei, 1987). It creates a tree where genetically similar samples cluster together.</p>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>excluding extreme outliers from NJT []
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Saved: population-structure_figure_3
+</pre></div>
+</div>
+<div class="output text_html"><div style="height:600px; width:700px;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.7.0.min.js" integrity="sha256-jvTGqxNp8AGWEcvNLVuKr+8j5dGe9Yw51LQkmDH+IYA=" crossorigin="anonymous"></script>                <div id="03eb2581-b9cd-4fc0-99ad-2f4fe94f55f9" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("03eb2581-b9cd-4fc0-99ad-2f4fe94f55f9")) {                    Plotly.newPlot(                        "03eb2581-b9cd-4fc0-99ad-2f4fe94f55f9",                        [{"hovertemplate":"location=Uganda\u003cbr\u003ex=%{x}\u003cbr\u003ey=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Uganda","line":{"color":"#636EFA","dash":"solid","width":1},"marker":{"symbol":"circle"},"mode":"lines","name":"Uganda","orientation":"v","showlegend":false,"x":{"dtype":"f8","bdata":"AAAAAAAAAAAAAABgc+dgPwAAAAAAAPh\u002fAAAAQE29k78AAAAg+Y2WvwAAAAAAAPh\u002fAAAAwJv+nL8AAABAQ9SjvwAAAAAAAPh\u002fAAAAQEPUo78AAAAA7JSwvwAAAAAAAPh\u002fAAAAQEPUo78AAABA\u002fKKxvwAAAAAAAPh\u002fAAAAIPmNlr8AAADg82qZvwAAAAAAAPh\u002fAAAAIPmNlr8AAACAyXOnvwAAAAAAAPh\u002fAAAAAIt9cj8AAACgh6iVPwAAAAAAAPh\u002fAAAAwD85oj8AAACAuWC5PwAAAAAAAPh\u002fAAAAoIeolT8AAABgK23DPwAAAAAAAPh\u002fAAAAoIeolT8AAABgLsqjPwAAAAAAAPh\u002fAAAAYC7Koz8AAADAP9y5PwAAAAAAAPh\u002fAAAAYC7Koz8AAADgzIjDPwAAAAAAAPh\u002fAAAAYG2OjD8AAADAOUSYPwAAAAAAAPh\u002fAAAAwDlEmD8AAABA6ra4PwAAAAAAAPh\u002fAAAAwDlEmD8AAADAVMC\u002fPwAAAAAAAPh\u002fAAAAQEeZlj8AAACg2lWzPwAAAAAAAPh\u002fAAAAYHPnYD8AAABAEUR7PwAAAAAAAPh\u002fAAAAYHPnYD8AAADAzjyKPwAAAAAAAPh\u002fAAAAwM48ij8AAADALKqgPwAAAAAAAPh\u002fAAAAwM48ij8AAADAgHymPwAAAAAAAPh\u002fAAAAQBFEez8AAACAWEaGPwAAAAAAAPh\u002fAAAAQBFEez8AAACATTWZPwAAAAAAAPh\u002f"},"xaxis":"x","y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAQwN6PwAAAAAAAPh\u002fAAAA4LEjjb8AAACA\u002fiugvwAAAAAAAPh\u002fAAAAICw1ir8AAADgLAShvwAAAAAAAPh\u002fAAAA4CwEob8AAAAApZq4vwAAAAAAAPh\u002fAAAA4CwEob8AAABABRy1vwAAAAAAAPh\u002fAAAAgP4roL8AAAAAWC6xvwAAAAAAAPh\u002fAAAAgP4roL8AAADgmbjAvwAAAAAAAPh\u002fAAAAgLG4l78AAADAdmGWvwAAAAAAAPh\u002fAAAAQN59rr8AAABgpSazvwAAAAAAAPh\u002fAAAAwHZhlr8AAAAAEHaDPwAAAAAAAPh\u002fAAAAwHZhlr8AAADAdmGWvwAAAAAAAPh\u002fAAAAwHZhlr8AAABgzFqRvwAAAAAAAPh\u002fAAAAwHZhlr8AAAAgmpCfvwAAAAAAAPh\u002fAAAAwHKfdT8AAAAAc\u002f2EPwAAAAAAAPh\u002fAAAAAHP9hD8AAAAgNhqsPwAAAAAAAPh\u002fAAAAAHP9hD8AAACgf4aqPwAAAAAAAPh\u002fAAAAgNpziz8AAADAkD2uPwAAAAAAAPh\u002fAAAAAEMDej8AAACAjhmiPwAAAAAAAPh\u002fAAAAAEMDej8AAACgahqcPwAAAAAAAPh\u002fAAAAoGoanD8AAABgWzmzPwAAAAAAAPh\u002fAAAAoGoanD8AAAAgYQW0PwAAAAAAAPh\u002fAAAAgI4Zoj8AAAAgisa2PwAAAAAAAPh\u002fAAAAgI4Zoj8AAABgojO8PwAAAAAAAPh\u002f"},"yaxis":"y","type":"scatter"},{"hovertemplate":"location=Ghana\u003cbr\u003ex=%{x}\u003cbr\u003ey=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Ghana","line":{"color":"#EF553B","dash":"solid","width":1},"marker":{"symbol":"circle"},"mode":"lines","name":"Ghana","orientation":"v","showlegend":false,"x":{"dtype":"f8","bdata":"AAAAwJv+nL8AAACAuI26vwAAAAAAAPh\u002fAAAAgLiNur8AAABgwi\u002fBvwAAAAAAAPh\u002fAAAAgLiNur8AAABA2YrAvwAAAAAAAPh\u002fAAAAQNmKwL8AAACAQS3SvwAAAAAAAPh\u002fAAAAQNmKwL8AAAAAzQDHvwAAAAAAAPh\u002fAAAAAM0Ax78AAAAAjGPXvwAAAAAAAPh\u002fAAAAAM0Ax78AAABAbq3JvwAAAAAAAPh\u002fAAAAQG6tyb8AAADAw9zcvwAAAAAAAPh\u002fAAAAQG6tyb8AAACgLY\u002fNvwAAAAAAAPh\u002fAAAAoC2Pzb8AAABg+sTSvwAAAAAAAPh\u002fAAAAoC2Pzb8AAAAgWlzOvwAAAAAAAPh\u002fAAAAIFpczr8AAADg7dXUvwAAAAAAAPh\u002fAAAAIFpczr8AAACgOGfPvwAAAAAAAPh\u002fAAAAoDhnz78AAACA2uXVvwAAAAAAAPh\u002fAAAAoDhnz78AAAAAK2\u002fRvwAAAAAAAPh\u002fAAAAACtv0b8AAABAD8vSvwAAAAAAAPh\u002fAAAAACtv0b8AAAAAtA3SvwAAAAAAAPh\u002fAAAAYPrE0r8AAADASWncvwAAAAAAAPh\u002fAAAAYPrE0r8AAABAP4DgvwAAAAAAAPh\u002fAAAAYMIvwb8AAAAAiWXHvwAAAAAAAPh\u002fAAAAYMIvwb8AAABg2TjDvwAAAAAAAPh\u002fAAAAYNk4w78AAAAA2nvTvwAAAAAAAPh\u002fAAAAYNk4w78AAABAC+XJvwAAAAAAAPh\u002fAAAAQAvlyb8AAACAECzhvwAAAAAAAPh\u002fAAAAQAvlyb8AAAAg+qTNvwAAAAAAAPh\u002fAAAAIPqkzb8AAACAPzbgvwAAAAAAAPh\u002fAAAAIPqkzb8AAABAM2DRvwAAAAAAAPh\u002fAAAAQDNg0b8AAACAeBHdvwAAAAAAAPh\u002fAAAAQDNg0b8AAABAimLhvwAAAAAAAPh\u002fAAAAAIllx78AAADAiBnNvwAAAAAAAPh\u002fAAAAAIllx78AAAAAhUbRvwAAAAAAAPh\u002fAAAAwD85oj8AAAAA9oLZPwAAAAAAAPh\u002fAAAAAPaC2T8AAAAAKk\u002fePwAAAAAAAPh\u002fAAAAAPaC2T8AAABgS4zcPwAAAAAAAPh\u002fAAAAYEuM3D8AAACgpJ\u002fgPwAAAAAAAPh\u002fAAAAYEuM3D8AAACAbl3gPwAAAAAAAPh\u002fAAAAgG5d4D8AAACA9UThPwAAAAAAAPh\u002fAAAAgG5d4D8AAACAGLrhPwAAAAAAAPh\u002fAAAAgBi64T8AAACAGLrhPwAAAAAAAPh\u002fAAAAgBi64T8AAAAgCf3iPwAAAAAAAPh\u002fAAAAIAn94j8AAAAgCf3iPwAAAAAAAPh\u002fAAAAIAn94j8AAACglqLjPwAAAAAAAPh\u002fAAAAoJai4z8AAACglqLjPwAAAAAAAPh\u002fAAAAoJai4z8AAADAGbjjPwAAAAAAAPh\u002fAAAAoKSf4D8AAAAgUAzjPwAAAAAAAPh\u002fAAAAoKSf4D8AAACgpJ\u002fgPwAAAAAAAPh\u002fAAAAQEeZlj8AAABAuau1PwAAAAAAAPh\u002f"},"xaxis":"x","y":{"dtype":"f8","bdata":"AAAAICw1ir8AAAAgCPmHPwAAAAAAAPh\u002fAAAAIAj5hz8AAAAAegVPvwAAAAAAAPh\u002fAAAAIAj5hz8AAABghkmlPwAAAAAAAPh\u002fAAAAYIZJpT8AAACg9Se0PwAAAAAAAPh\u002fAAAAYIZJpT8AAAAAtG28PwAAAAAAAPh\u002fAAAAALRtvD8AAACA4A\u002fIPwAAAAAAAPh\u002fAAAAALRtvD8AAAAAEZTCPwAAAAAAAPh\u002fAAAAABGUwj8AAADAxRvTPwAAAAAAAPh\u002fAAAAABGUwj8AAAAAaDLKPwAAAAAAAPh\u002fAAAAAGgyyj8AAACAlxbRPwAAAAAAAPh\u002fAAAAAGgyyj8AAADA3anMPwAAAAAAAPh\u002fAAAAwN2pzD8AAACgc4\u002fXPwAAAAAAAPh\u002fAAAAwN2pzD8AAABguoDQPwAAAAAAAPh\u002fAAAAYLqA0D8AAADgQXbfPwAAAAAAAPh\u002fAAAAYLqA0D8AAAAAPXHbPwAAAAAAAPh\u002fAAAAAD1x2z8AAADAJ43gPwAAAAAAAPh\u002fAAAAAD1x2z8AAAAgz6fhPwAAAAAAAPh\u002fAAAAgJcW0T8AAABAulLZPwAAAAAAAPh\u002fAAAAgJcW0T8AAADgTODgPwAAAAAAAPh\u002fAAAAAHoFT78AAACgMFOpvwAAAAAAAPh\u002fAAAAAHoFT78AAADA94NzvwAAAAAAAPh\u002fAAAAwPeDc78AAAAAfGu5vwAAAAAAAPh\u002fAAAAwPeDc78AAADAzqqKvwAAAAAAAPh\u002fAAAAwM6qir8AAAAgeWTDvwAAAAAAAPh\u002fAAAAwM6qir8AAAAAlWOPvwAAAAAAAPh\u002fAAAAAJVjj78AAABgotO0vwAAAAAAAPh\u002fAAAAAJVjj78AAAAAlWOPvwAAAAAAAPh\u002fAAAAAJVjj78AAADg\u002f2qevwAAAAAAAPh\u002fAAAAAJVjj78AAAAAmNV4PwAAAAAAAPh\u002fAAAAoDBTqb8AAABAeQS6vwAAAAAAAPh\u002fAAAAoDBTqb8AAADAQbe\u002fvwAAAAAAAPh\u002fAAAAQN59rr8AAACgF+XhvwAAAAAAAPh\u002fAAAAoBfl4b8AAAAgduPivwAAAAAAAPh\u002fAAAAoBfl4b8AAADAVl\u002fkvwAAAAAAAPh\u002fAAAAwFZf5L8AAADgWRTmvwAAAAAAAPh\u002fAAAAwFZf5L8AAAAgoWvpvwAAAAAAAPh\u002fAAAAIKFr6b8AAACAtnrqvwAAAAAAAPh\u002fAAAAIKFr6b8AAABAtZztvwAAAAAAAPh\u002fAAAAQLWc7b8AAABAtZztvwAAAAAAAPh\u002fAAAAQLWc7b8AAADA7G7xvwAAAAAAAPh\u002fAAAAwOxu8b8AAADA7G7xvwAAAAAAAPh\u002fAAAAwOxu8b8AAADgjXnzvwAAAAAAAPh\u002fAAAA4I15878AAADgjXnzvwAAAAAAAPh\u002fAAAA4I15878AAAAgOQL0vwAAAAAAAPh\u002fAAAA4FkU5r8AAADAspDnvwAAAAAAAPh\u002fAAAA4FkU5r8AAADgWRTmvwAAAAAAAPh\u002fAAAAgNpziz8AAADAmzC2PwAAAAAAAPh\u002f"},"yaxis":"y","type":"scatter"},{"hovertemplate":"location=\u003cbr\u003ex=%{x}\u003cbr\u003ey=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","line":{"color":"gray","dash":"solid","width":1},"marker":{"symbol":"circle"},"mode":"lines","name":"","orientation":"v","showlegend":false,"x":{"dtype":"f8","bdata":"AAAAAAAAAAAAAABgc+dgvwAAAAAAAPh\u002fAAAAYHPnYL8AAABgbY6MPwAAAAAAAPh\u002fAAAAYHPnYL8AAABAD+V\u002fvwAAAAAAAPh\u002fAAAAQA\u002flf78AAAAAi31yPwAAAAAAAPh\u002fAAAAQA\u002flf78AAABATb2TvwAAAAAAAPh\u002fAAAAQE29k78AAADAm\u002f6cvwAAAAAAAPh\u002fAAAAAIt9cj8AAADAPzmiPwAAAAAAAPh\u002fAAAAYG2OjD8AAABAR5mWPwAAAAAAAPh\u002f"},"xaxis":"x","y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAQwN6vwAAAAAAAPh\u002fAAAAAEMDer8AAADAcp91PwAAAAAAAPh\u002fAAAAAEMDer8AAADgsSONvwAAAAAAAPh\u002fAAAA4LEjjb8AAACAsbiXvwAAAAAAAPh\u002fAAAA4LEjjb8AAADgsSONvwAAAAAAAPh\u002fAAAA4LEjjb8AAAAgLDWKvwAAAAAAAPh\u002fAAAAgLG4l78AAABA3n2uvwAAAAAAAPh\u002fAAAAwHKfdT8AAACA2nOLPwAAAAAAAPh\u002f"},"yaxis":"y","type":"scatter"},{"customdata":[["Uganda"],["Uganda"],["Uganda"],["Uganda"],["Uganda"],["Uganda"],["Uganda"],["Uganda"],["Uganda"],["Uganda"],["Uganda"],["Uganda"],["Uganda"],["Uganda"],["Uganda"]],"hovertemplate":"\u003cb\u003e%{hovertext}\u003c\u002fb\u003e\u003cbr\u003e\u003cbr\u003elocation=%{customdata[0]}\u003cbr\u003ex=%{x}\u003cbr\u003ey=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","hovertext":["LLINEUP_Ghana_10","LLINEUP_Ghana_09","LLINEUP_Ghana_41","LLINEUP_Ghana_25","LLINEUP_Ghana_17","LLINEUP_Ghana_57","LLINEUP_Ghana_50","LLINEUP_Ghana_18","LLINEUP_Ghana_81","LLINEUP_Ghana_49","LLINEUP_Ghana_89","LLINEUP_Ghana_73","LLINEUP_Ghana_42","LLINEUP_Ghana_66","LLINEUP_Ghana_65"],"legendgroup":"Uganda","marker":{"color":"#636EFA","size":8,"symbol":"circle"},"mode":"markers","name":"Uganda","orientation":"v","showlegend":true,"x":{"dtype":"f4","bdata":"4heNvWCnhL1Mnju9n1fLvMwFyz1nRhw+\u002fuHOPVtpGz6mAv49UrfFPdWumj0G5DM9ZlEFPWyqyTzEMjI8"},"xaxis":"x","y":{"dtype":"f4","bdata":"KuCovSjVxL3PxAW+wHKJvSs1mb3RhPy8Y9aKvICwGzz9M1Q9sdFgPYbscT0JK6A928qZPROd4T1RNLY9"},"yaxis":"y","type":"scatter"},{"customdata":[["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"],["Ghana"]],"hovertemplate":"\u003cb\u003e%{hovertext}\u003c\u002fb\u003e\u003cbr\u003e\u003cbr\u003elocation=%{customdata[0]}\u003cbr\u003ex=%{x}\u003cbr\u003ey=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","hovertext":["LLINEUP_Ghana_12","LLINEUP_Ghana_83","LLINEUP_Ghana_67","LLINEUP_Ghana_92","LLINEUP_Ghana_91","LLINEUP_Ghana_84","LLINEUP_Ghana_59","LLINEUP_Ghana_19","LLINEUP_Ghana_43","LLINEUP_Ghana_03","LLINEUP_Ghana_44","LLINEUP_Ghana_36","LLINEUP_Ghana_20","LLINEUP_Ghana_11","LLINEUP_Ghana_76","LLINEUP_Ghana_35","LLINEUP_Ghana_75","LLINEUP_Ghana_52","LLINEUP_Ghana_68","LLINEUP_Ghana_28","LLINEUP_Ghana_05","LLINEUP_Ghana_60","LLINEUP_Ghana_27","LLINEUP_Ghana_90","LLINEUP_Ghana_82"],"legendgroup":"Ghana","marker":{"color":"#EF553B","size":8,"symbol":"circle"},"mode":"markers","name":"Ghana","orientation":"v","showlegend":true,"x":{"dtype":"f4","bdata":"oG2QvnpYlr7ULq++b6+mvvoBBL9OSuO+HubmvmAcu74MapG+UhQLv8SL6L78sQG\u002fhGAJv9Dem74oNIq+Rsxovs7AHT+1FB0\u002fSegXP8TQDT+sJwo\u002fJf0EP4FiGD9QefI+yl2tPQ=="},"xaxis":"x","y":{"dtype":"f4","bdata":"eT4NPz5pBD8Psvs+nXu8PmcCBz\u002fSlco+Lt6YPgR\u002fQD6tP6E9wKzGO\u002f9X87wTnaa9ySMbvuBby70Ouv29yiPQvckRoL9vzJu\u002fZneLv6rlbL+01VO\u002fz6Iwv5aFPL+xGxe\u002f3oSxPQ=="},"yaxis":"y","type":"scatter"}],                        {"height":600,"legend":{"itemsizing":"constant","tracegroupgap":0},"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"rgb(36,36,36)"},"error_y":{"color":"rgb(36,36,36)"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"rgb(36,36,36)","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"rgb(36,36,36)"},"baxis":{"endlinecolor":"rgb(36,36,36)","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"rgb(36,36,36)"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"histogram2d"}],"histogram":[{"marker":{"line":{"color":"white","width":0.6}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"rgb(237,237,237)"},"line":{"color":"white"}},"header":{"fill":{"color":"rgb(217,217,217)"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"colorscale":{"diverging":[[0.0,"rgb(103,0,31)"],[0.1,"rgb(178,24,43)"],[0.2,"rgb(214,96,77)"],[0.3,"rgb(244,165,130)"],[0.4,"rgb(253,219,199)"],[0.5,"rgb(247,247,247)"],[0.6,"rgb(209,229,240)"],[0.7,"rgb(146,197,222)"],[0.8,"rgb(67,147,195)"],[0.9,"rgb(33,102,172)"],[1.0,"rgb(5,48,97)"]],"sequential":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"sequentialminus":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]]},"colorway":["#1F77B4","#FF7F0E","#2CA02C","#D62728","#9467BD","#8C564B","#E377C2","#7F7F7F","#BCBD22","#17BECF"],"font":{"color":"rgb(36,36,36)"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"bgcolor":"white","radialaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"yaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"zaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"}},"shapedefaults":{"fillcolor":"black","line":{"width":0},"opacity":0.3},"ternary":{"aaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"baxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"bgcolor":"white","caxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside","title":{"standoff":15},"zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"yaxis":{"automargin":true,"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside","title":{"standoff":15},"zeroline":false,"zerolinecolor":"rgb(36,36,36)"}}},"width":700,"xaxis":{"mirror":false,"showgrid":false,"showline":false,"showticklabels":false,"ticks":""},"yaxis":{"mirror":false,"scaleanchor":"x","scaleratio":1,"showgrid":false,"showline":false,"showticklabels":false,"ticks":""}},                        {"responsive": true}                    )                };            </script>        </div></div></div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="coverage.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Coverage</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="snp-dataframe.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">SNP data</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Population structure</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variance-explained">Variance explained</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pca">PCA</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#njt">NJT</a></li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Sanjay Curtis Nagi
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

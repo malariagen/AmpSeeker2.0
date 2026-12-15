@@ -1,4 +1,4 @@
-version 1.0
+version 2.0
 
 ## =========================================================================
 ## AmpSeeker (https://github.com/sanjaynagi/AmpSeeker) — WDL translation
@@ -54,7 +54,6 @@ workflow AmpSeeker {
     File? clair3_model_tar
     # ---- QC toggles -----------------------------------------------------------
     Boolean qc_coverage
-    Boolean qc_multiqc
     Boolean qc_stats
     Float sample_min_mean_target_coverage
     # ---- analysis toggles -------------------------------------------------------
@@ -146,7 +145,6 @@ workflow AmpSeeker {
       }
     }
     File sample_bam = select_first([bwa_align.bam, minimap2_align.bam])
-    File fastp_json = select_first([fastp_illumina.json, fastp_nanopore.json])
     File fastp_html = select_first([fastp_illumina.html, fastp_nanopore.html])
 
     call bam_index { input: sample_id = sid, bam = sample_bam, docker = ampseeker_docker }
@@ -203,15 +201,6 @@ workflow AmpSeeker {
     }
     call vcf_stats as vcf_stats_amplicons {
       input: call_type = "amplicons", dataset = dataset, merged_vcf = merge_vcfs_amplicons.merged_vcf, docker = ampseeker_docker
-    }
-  }
-  if (qc_multiqc) {
-    call multi_qc {
-      input: fastp_jsons = fastp_json, flagstats = select_all(bam_stats.flagstat),
-             vcf_stats_files = select_all([vcf_stats_targets.stats, vcf_stats_amplicons.stats]),
-             per_base_beds = select_all(mosdepth_coverage.per_base_bed),
-             summary_files = select_all(mosdepth_coverage.summary), dist_files = select_all(mosdepth_coverage.global_dist),
-             docker = ampseeker_docker,
     }
   }
 
@@ -393,8 +382,6 @@ workflow AmpSeeker {
     File amplicons_annot_vcf    = snp_eff_amplicons.annot_vcf
     File? targets_vcf_stats     = vcf_stats_targets.stats
     File? amplicons_vcf_stats   = vcf_stats_amplicons.stats
-    File? multiqc_report        = multi_qc.report_html
-    File? multiqc_report_tar    = multi_qc.report_tar
     File? coverage_excel        = coverage.excel
     File sample_quality_control_nb = sample_quality_control.nb
     File? population_structure_nb  = population_structure.nb
@@ -641,7 +628,7 @@ PYEOF
     File index1_reads = "out/I1_combined.fastq.gz"
     File index2_reads = "out/I2_combined.fastq.gz"
     File stats_json = "out/Stats.json"
-    File demultiplex_stats = "out/DemultiplexingStats.xml"
+    File demultiplex_stats_xml = "out/DemultiplexingStats.xml"
   }
   runtime {
     docker: docker
@@ -1187,49 +1174,6 @@ task vcf_stats {
     docker: docker
     cpu: 1
     memory: "4 GB"
-  }
-}
-
-task multi_qc {
-  input {
-    Int disk_size_gb = 100
-    Array[File] fastp_jsons
-    Array[File] flagstats
-    Array[File] vcf_stats_files
-    Array[File] per_base_beds
-    Array[File] summary_files
-    Array[File] dist_files
-    String docker
-  }
-  command <<<
-    set -euo pipefail
-    mkdir -p qc_in
-    cp ~{sep=" " fastp_jsons} qc_in/ 2>/dev/null || true
-    cp ~{sep=" " flagstats} qc_in/ 2>/dev/null || true
-    cp ~{sep=" " vcf_stats_files} qc_in/ 2>/dev/null || true
-    # Note: per_base_beds and global_dist files are not passed to MultiQC for
-    # amplicon data — global coverage appears as ~0 since reads only align to
-    # tiny target regions, which is misleading. Summary files still show
-    # per-region depth correctly.
-    cp ~{sep=" " summary_files} qc_in/ 2>/dev/null || true
-    mkdir -p results/qc/multiqc
-    multiqc qc_in -n multiqc_report -o results/qc/multiqc
-
-    # multiqc_report.html can reference sibling assets (plot data / flat-mode
-    # plot images) depending on sample count and config. Delocalizing only
-    # the HTML file drops those, same issue as jupyter-book's index.html —
-    # archive the whole output directory too.
-    tar -czf multiqc_report_full.tar.gz -C results/qc/multiqc .
-  >>>
-  output {
-    File report_html = "results/qc/multiqc/multiqc_report.html"
-    File report_tar  = "multiqc_report_full.tar.gz"
-  }
-  runtime {
-    disks: "local-disk ~{disk_size_gb} HDD"
-    docker: docker
-    cpu: 2
-    memory: "16 GB"
   }
 }
 
@@ -2116,6 +2060,58 @@ task build_report {
 
     papermill /opt/AmpSeeker/workflow/notebooks/process-notebooks.ipynb process-notebooks.ipynb -k AmpSeq_python \
       -p wkdir "." -p panel "~{panel}"
+
+    # MultiQC has been removed from this workflow, but read-quality.ipynb (baked
+    # into the image) still renders a link to the MultiQC report. Strip every
+    # line mentioning MultiQC from the notebooks' markdown and rendered outputs,
+    # and from the book's TOC/config, so the built report has no dead link.
+    python3 <<'PYEOF'
+import glob, json, re
+pat = re.compile("multiqc", re.IGNORECASE)
+def clean(val):
+    if isinstance(val, list):
+        return [l for l in val if not pat.search(l)]
+    if isinstance(val, str):
+        return "".join(l for l in val.splitlines(keepends=True) if not pat.search(l))
+    return val
+for nb_path in glob.glob("docs/ampseeker-results/**/*.ipynb", recursive=True):
+    nb = json.load(open(nb_path))
+    changed = False
+    for cell in nb.get("cells", []):
+        if cell.get("cell_type") == "markdown":
+            new_src = clean(cell.get("source", ""))
+            if new_src != cell.get("source"):
+                cell["source"] = new_src; changed = True
+        outs = []
+        for out in cell.get("outputs", []):
+            if "text" in out:
+                t = clean(out["text"])
+                if t != out["text"]: out["text"] = t; changed = True
+            data = out.get("data")
+            if data:
+                emptied = False
+                for mime in ("text/html", "text/markdown", "text/plain"):
+                    if mime in data:
+                        d = clean(data[mime])
+                        if d != data[mime]:
+                            data[mime] = d; changed = True
+                            if not "".join(d).strip(): emptied = True
+                # An HTML/markdown output that was only the MultiQC link: drop it whole
+                if emptied:
+                    continue
+            outs.append(out)
+        if "outputs" in cell:
+            cell["outputs"] = outs
+    if changed:
+        json.dump(nb, open(nb_path, "w"), indent=1)
+        print(f"Removed MultiQC references from {nb_path}")
+for y in glob.glob("docs/ampseeker-results/*.yml"):
+    lines = open(y).readlines()
+    kept = [l for l in lines if not pat.search(l)]
+    if kept != lines:
+        open(y, "w").writelines(kept)
+        print(f"Removed MultiQC references from {y}")
+PYEOF
 
     # Symlink results/ inside book source so relative paths from notebooks resolve at build time.
     ln -sfn "$(pwd)/results" docs/ampseeker-results/results
