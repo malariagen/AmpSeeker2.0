@@ -71,36 +71,3 @@ rule vcf_stats:
         """
         bcftools stats {input.vcf} > {output.stats} 2> {log}
         """
-
-
-rule multi_qc:
-    input:
-        expand("results/qc/fastp_reports/{sample}.json", sample=samples),
-        expand("results/alignments/bamStats/{sample}.flagstat", sample=samples)
-        if config["quality-control"]["stats"]
-        else [],
-        expand("results/qc/{dataset}-{call_type}.merged.vcf.txt", dataset=dataset, call_type=call_types)
-        if config["quality-control"]["stats"]
-        else [],
-        expand("results/coverage/{sample}.per-base.bed.gz", sample=samples)
-        if config["quality-control"]["coverage"] and config['platform'] == 'illumina'
-        else [],
-        expand("results/coverage/{sample}.mosdepth.summary.txt", sample=samples)
-        if config["quality-control"]["coverage"]
-        else [],
-        expand("results/coverage/{sample}.mosdepth.global.dist.txt", sample=samples)
-        if config["quality-control"]["coverage"]
-        else [],
-    output:
-        "results/qc/multiqc/multiqc_report.html",
-    params:
-        extra="--config resources/multiqc.yaml",
-    log:
-        "logs/multiqc/multiqc.log",
-    shell:
-        """
-        multiqc {input} \
-            --config resources/multiqc.yaml \
-            -o results/qc/multiqc \
-            2> {log}
-        """
