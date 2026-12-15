@@ -16,7 +16,6 @@
   "AmpSeeker.fastp": true,
   "AmpSeeker.coverage": true,
   "AmpSeeker.stats": true,
-  "AmpSeeker.multiqc": true,
   "AmpSeeker.igv": false,
   "AmpSeeker.sample_map": false,
   "AmpSeeker.population_structure": false,

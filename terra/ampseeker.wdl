@@ -260,7 +260,7 @@ workflow AmpSeeker {
 
   call read_qc {
     input: metadata = prepare_metadata.metadata_tsv, index_read_qc = (from_bcl && platform == "illumina"),
-           multiqc = qc_multiqc, docker = ampseeker_docker,
+           multiqc = false, docker = ampseeker_docker,
   }
 
   if (qc_coverage) {
@@ -369,7 +369,6 @@ workflow AmpSeeker {
         species_id_results_tar = species_id.results_tar,
         kdr_analysis_results_tar = kdr_analysis.results_tar,
         sample_ids = sample_ids, fastp_htmls = fastp_html,
-        multiqc_report_tar = multi_qc.report_tar,
         index1_qc = index_read_fastqc.index1_qc, index2_qc = index_read_fastqc.index2_qc,
         docker = ampseeker_docker,
     }
