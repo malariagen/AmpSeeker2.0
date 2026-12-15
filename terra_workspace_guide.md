@@ -1,4 +1,4 @@
-Ampseeker2.0 is a WDL implementation pipeline from the original Ampseeeker workflow in snakemake (https://github.com/sanjaynagi/AmpSeeker). 
+Ampseeker2.0 is a WDL implementation pipeline from the original Ampseeeker workflow in snakemake (https://github.com/malariagen/AmpSeeker2.0). 
 It was built in the terra platform to facilitate the use and access to the pipeline as no bioinformatics skills are required nor access to a HPC environment.
 
 It is designed to process sequencing reads from *Anopheles spp.* samples, sequenced by either Illumina or Nanopore technologies. The pipeline also includes a demultiplexing option although this is limited for illumina sequencing (bcl reads). 

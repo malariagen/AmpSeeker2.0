@@ -1,14 +1,14 @@
 version 1.0
 
 ## =========================================================================
-## AmpSeeker (https://github.com/sanjaynagi/AmpSeeker) — WDL translation
+## AmpSeeker (https://github.com/malariagen/AmpSeeker2.0) — WDL translation
 ## Version: 2.0
 ## =========================================================================
 
 workflow AmpSeeker {
   input {
     # ---- containers --------------------------------------
-    String ampseeker_docker = "gcr.io/malariagen-jupyterhub/malariagen-pipelines/ampseeker:terrav1.0"
+    String ampseeker_docker = "katiebarr/ampseeker_dev:html-merge-v1"
     String bcl2fastq_docker = "gcr.io/malariagen-jupyterhub/malariagen-pipelines/bcl2fastq:v2.20"
     String clair3_docker    = "hkubal/clair3:latest"
     # ---- run identity -----------------------------------------------------
@@ -54,7 +54,6 @@ workflow AmpSeeker {
     File? clair3_model_tar
     # ---- QC toggles -----------------------------------------------------------
     Boolean qc_coverage
-    Boolean qc_multiqc
     Boolean qc_stats
     Float sample_min_mean_target_coverage
     # ---- analysis toggles -------------------------------------------------------
@@ -146,7 +145,6 @@ workflow AmpSeeker {
       }
     }
     File sample_bam = select_first([bwa_align.bam, minimap2_align.bam])
-    File fastp_json = select_first([fastp_illumina.json, fastp_nanopore.json])
     File fastp_html = select_first([fastp_illumina.html, fastp_nanopore.html])
 
     call bam_index { input: sample_id = sid, bam = sample_bam, docker = ampseeker_docker }
@@ -203,15 +201,6 @@ workflow AmpSeeker {
     }
     call vcf_stats as vcf_stats_amplicons {
       input: call_type = "amplicons", dataset = dataset, merged_vcf = merge_vcfs_amplicons.merged_vcf, docker = ampseeker_docker
-    }
-  }
-  if (qc_multiqc) {
-    call multi_qc {
-      input: fastp_jsons = fastp_json, flagstats = select_all(bam_stats.flagstat),
-             vcf_stats_files = select_all([vcf_stats_targets.stats, vcf_stats_amplicons.stats]),
-             per_base_beds = select_all(mosdepth_coverage.per_base_bed),
-             summary_files = select_all(mosdepth_coverage.summary), dist_files = select_all(mosdepth_coverage.global_dist),
-             docker = ampseeker_docker,
     }
   }
 
@@ -271,7 +260,7 @@ workflow AmpSeeker {
 
   call read_qc {
     input: metadata = prepare_metadata.metadata_tsv, index_read_qc = (from_bcl && platform == "illumina"),
-           docker = ampseeker_docker,
+           multiqc = false, docker = ampseeker_docker,
   }
 
   if (qc_coverage) {
@@ -362,7 +351,8 @@ workflow AmpSeeker {
         docs_snp_df = snp_dataframe.docs_nb, docs_sample_quality_control = sample_quality_control.docs_nb,
         docs_coverage = coverage.docs_nb, docs_pop_structure = population_structure.docs_nb,
         docs_af = allele_frequencies.docs_nb, docs_sample_map = sample_map.docs_nb,
-        docs_genetic_diversity = genetic_diversity.docs_nb, docs_read_quality = read_qc.docs_nb,
+        docs_genetic_diversity = genetic_diversity.docs_nb,
+        docs_read_quality = read_qc.docs_nb,
         docs_reads_per_well = reads_per_well.docs_nb,
         docs_species_id = species_id.docs_nb, docs_kdr_analysis = kdr_analysis.docs_nb,
         run_information_results_tar = run_information.results_tar,
@@ -379,6 +369,7 @@ workflow AmpSeeker {
         species_id_results_tar = species_id.results_tar,
         kdr_analysis_results_tar = kdr_analysis.results_tar,
         sample_ids = sample_ids, fastp_htmls = fastp_html,
+        index1_qc = index_read_fastqc.index1_qc, index2_qc = index_read_fastqc.index2_qc,
         docker = ampseeker_docker,
     }
   }
@@ -393,8 +384,6 @@ workflow AmpSeeker {
     File amplicons_annot_vcf    = snp_eff_amplicons.annot_vcf
     File? targets_vcf_stats     = vcf_stats_targets.stats
     File? amplicons_vcf_stats   = vcf_stats_amplicons.stats
-    File? multiqc_report        = multi_qc.report_html
-    File? multiqc_report_tar    = multi_qc.report_tar
     File? coverage_excel        = coverage.excel
     File sample_quality_control_nb = sample_quality_control.nb
     File? population_structure_nb  = population_structure.nb
@@ -641,7 +630,7 @@ PYEOF
     File index1_reads = "out/I1_combined.fastq.gz"
     File index2_reads = "out/I2_combined.fastq.gz"
     File stats_json = "out/Stats.json"
-    File demultiplex_stats = "out/DemultiplexingStats.xml"
+    File demultiplex_stats_xml = "out/DemultiplexingStats.xml"
   }
   runtime {
     docker: docker
@@ -1190,49 +1179,6 @@ task vcf_stats {
   }
 }
 
-task multi_qc {
-  input {
-    Int disk_size_gb = 100
-    Array[File] fastp_jsons
-    Array[File] flagstats
-    Array[File] vcf_stats_files
-    Array[File] per_base_beds
-    Array[File] summary_files
-    Array[File] dist_files
-    String docker
-  }
-  command <<<
-    set -euo pipefail
-    mkdir -p qc_in
-    cp ~{sep=" " fastp_jsons} qc_in/ 2>/dev/null || true
-    cp ~{sep=" " flagstats} qc_in/ 2>/dev/null || true
-    cp ~{sep=" " vcf_stats_files} qc_in/ 2>/dev/null || true
-    # Note: per_base_beds and global_dist files are not passed to MultiQC for
-    # amplicon data — global coverage appears as ~0 since reads only align to
-    # tiny target regions, which is misleading. Summary files still show
-    # per-region depth correctly.
-    cp ~{sep=" " summary_files} qc_in/ 2>/dev/null || true
-    mkdir -p results/qc/multiqc
-    multiqc qc_in -n multiqc_report -o results/qc/multiqc
-
-    # multiqc_report.html can reference sibling assets (plot data / flat-mode
-    # plot images) depending on sample count and config. Delocalizing only
-    # the HTML file drops those, same issue as jupyter-book's index.html —
-    # archive the whole output directory too.
-    tar -czf multiqc_report_full.tar.gz -C results/qc/multiqc .
-  >>>
-  output {
-    File report_html = "results/qc/multiqc/multiqc_report.html"
-    File report_tar  = "multiqc_report_full.tar.gz"
-  }
-  runtime {
-    disks: "local-disk ~{disk_size_gb} HDD"
-    docker: docker
-    cpu: 2
-    memory: "16 GB"
-  }
-}
-
 # ---------------------------------------------------------------------------
 # rules/snpeff.smk
 # ---------------------------------------------------------------------------
@@ -1466,7 +1412,7 @@ task run_statistics {
     python3 -m pip install --no-cache-dir --upgrade kaleido
     kaleido_get_chrome
     papermill /opt/AmpSeeker/workflow/notebooks/run-statistics.ipynb run-statistics.ipynb -k AmpSeq_python \
-      -p plate_info ~{plate_info} -p metadata_path ~{metadata} -p cohort_cols "~{sep="," cohort_columns}" -p wkdir "."
+      -p plate_info ~{if plate_info then "True" else "False"} -p metadata_path ~{metadata} -p cohort_cols "~{sep="," cohort_columns}" -p wkdir "."
 
     python3 /opt/AmpSeeker/workflow/notebooks/save_pdfs.py
     tar -czf run_statistics_results.tar.gz results
@@ -1527,13 +1473,14 @@ task read_qc {
     Int disk_size_gb = 50
     File metadata
     Boolean index_read_qc
+    Boolean multiqc
     String docker
   }
   command <<<
     set -euo pipefail
     mkdir -p workflow && ln -s /opt/AmpSeeker/workflow/lib workflow/lib
     papermill /opt/AmpSeeker/workflow/notebooks/read-quality.ipynb read-quality.ipynb -k AmpSeq_python \
-      -p metadata_path ~{metadata} -p index_read_qc ~{index_read_qc} -p wkdir "."
+      -p metadata_path ~{metadata} -p index_read_qc ~{if index_read_qc then "True" else "False"} -p multiqc ~{if multiqc then "True" else "False"} -p wkdir "." -p link_base ".."
 
     mkdir -p results
     tar -czf read_qc_results.tar.gz results
@@ -1573,7 +1520,7 @@ task coverage {
     python3 -m pip install --no-cache-dir --upgrade kaleido
     kaleido_get_chrome
     papermill /opt/AmpSeeker/workflow/notebooks/coverage.ipynb coverage.ipynb -k AmpSeq_python \
-      -p metadata_path ~{metadata} -p bed_targets_path ~{targets_bed} -p contigs "~{sep="," contigs}" -p wkdir "."
+      -p metadata_path ~{metadata} -p bed_targets_path ~{targets_bed} -p contigs "~{sep="," contigs}" -p wkdir "." -p link_base ".."
 
     python3 /opt/AmpSeeker/workflow/notebooks/save_pdfs.py
     tar -czf coverage_results.tar.gz results
@@ -1780,7 +1727,7 @@ task snp_dataframe {
     kaleido_get_chrome
 
     papermill /opt/AmpSeeker/workflow/notebooks/snp-dataframe.ipynb snp-dataframe.ipynb -k AmpSeq_python \
-      -p dataset "~{dataset}" -p platform "~{platform}" -p wkdir "."
+      -p dataset "~{dataset}" -p platform "~{platform}" -p wkdir "." -p link_base ".."
 
     python3 /opt/AmpSeeker/workflow/notebooks/save_pdfs.py
     tar -czf snp_dataframe_results.tar.gz results
@@ -1886,7 +1833,7 @@ valid = [c.strip() for c in cols if c.strip() and c.strip() in meta.columns and 
 print(','.join(valid))
 ")
     papermill /opt/AmpSeeker/workflow/notebooks/ag-vampir/species-id.ipynb species-id.ipynb -k AmpSeq_python \
-      -p platform "illumina" -p metadata_path results/config/metadata.qcpass.tsv -p wkdir "." \
+      -p platform "illumina" -p metadata_path results/config/metadata.qcpass.tsv -p wkdir "." -p link_base "../.." \
       -p vcf_path ~{targets_vcf} -p bed_targets_path ~{targets_bed} -p cohort_cols "$COHORT_COLS"
 
     python3 /opt/AmpSeeker/workflow/notebooks/save_pdfs.py
@@ -2057,6 +2004,9 @@ task build_report {
     File? kdr_analysis_results_tar
     Array[String] sample_ids
     Array[File] fastp_htmls
+    File? multiqc_report_tar
+    File? index1_qc
+    File? index2_qc
     String docker
   }
   command <<<
@@ -2066,13 +2016,14 @@ task build_report {
     cp -r /opt/AmpSeeker/docs/ampseeker-results docs/ampseeker-results
     mkdir -p docs/ampseeker-results/notebooks/ag-vampir
 
-    # Re-stage each sample's fastp HTML report at the results/fastp/ path
-    # read-quality.ipynb links to. Previously these were generated by
-    # fastp_illumina/fastp_nanopore but never collected anywhere, so every
-    # per-sample "fastp report" link on the Sample read QC page was dead.
-    mkdir -p results/fastp
+    # Stage fastp, MultiQC and index FastQC reports at the results/qc/ paths
+    # read-quality.ipynb links to; copied into the exported site below.
+    mkdir -p results/qc/fastp_reports results/qc/multiqc results/qc/index-read-qc
     SIDS="~{write_lines(sample_ids)}"; HTMLS="~{write_lines(fastp_htmls)}"
-    paste "$SIDS" "$HTMLS" | while IFS=$'\t' read -r sid f; do cp "$f" "results/fastp/${sid}.html"; done
+    paste "$SIDS" "$HTMLS" | while IFS=$'\t' read -r sid f; do cp "$f" "results/qc/fastp_reports/${sid}.html"; done
+    [ -n "~{if defined(multiqc_report_tar) then multiqc_report_tar else ''}" ] && tar -xzf "~{multiqc_report_tar}" -C results/qc/multiqc || true
+    [ -n "~{if defined(index1_qc) then index1_qc else ''}" ] && cp "~{index1_qc}" results/qc/index-read-qc/I1.html || true
+    [ -n "~{if defined(index2_qc) then index2_qc else ''}" ] && cp "~{index2_qc}" results/qc/index-read-qc/I2.html || true
 
     # Reconstruct one shared results/ tree from every notebook task's own
     # tarred output, so relative links/embedded images in the rendered
@@ -2112,10 +2063,62 @@ task build_report {
     fi
 
     papermill /opt/AmpSeeker/workflow/notebooks/process-toc.ipynb process-toc.ipynb -k AmpSeq_python \
-      -p wkdir "." -p bcl_convert ~{from_bcl} -p panel "~{panel}" -p plate_info ~{plate_info}
+      -p wkdir "." -p bcl_convert ~{if from_bcl then "True" else "False"} -p panel "~{panel}" -p plate_info ~{if plate_info then "True" else "False"}
 
     papermill /opt/AmpSeeker/workflow/notebooks/process-notebooks.ipynb process-notebooks.ipynb -k AmpSeq_python \
       -p wkdir "." -p panel "~{panel}"
+
+    # MultiQC has been removed from this workflow, but read-quality.ipynb (baked
+    # into the image) still renders a link to the MultiQC report. Strip every
+    # line mentioning MultiQC from the notebooks' markdown and rendered outputs,
+    # and from the book's TOC/config, so the built report has no dead link.
+    python3 <<'PYEOF'
+import glob, json, re
+pat = re.compile("multiqc", re.IGNORECASE)
+def clean(val):
+    if isinstance(val, list):
+        return [l for l in val if not pat.search(l)]
+    if isinstance(val, str):
+        return "".join(l for l in val.splitlines(keepends=True) if not pat.search(l))
+    return val
+for nb_path in glob.glob("docs/ampseeker-results/**/*.ipynb", recursive=True):
+    nb = json.load(open(nb_path))
+    changed = False
+    for cell in nb.get("cells", []):
+        if cell.get("cell_type") == "markdown":
+            new_src = clean(cell.get("source", ""))
+            if new_src != cell.get("source"):
+                cell["source"] = new_src; changed = True
+        outs = []
+        for out in cell.get("outputs", []):
+            if "text" in out:
+                t = clean(out["text"])
+                if t != out["text"]: out["text"] = t; changed = True
+            data = out.get("data")
+            if data:
+                emptied = False
+                for mime in ("text/html", "text/markdown", "text/plain"):
+                    if mime in data:
+                        d = clean(data[mime])
+                        if d != data[mime]:
+                            data[mime] = d; changed = True
+                            if not "".join(d).strip(): emptied = True
+                # An HTML/markdown output that was only the MultiQC link: drop it whole
+                if emptied:
+                    continue
+            outs.append(out)
+        if "outputs" in cell:
+            cell["outputs"] = outs
+    if changed:
+        json.dump(nb, open(nb_path, "w"), indent=1)
+        print(f"Removed MultiQC references from {nb_path}")
+for y in glob.glob("docs/ampseeker-results/*.yml"):
+    lines = open(y).readlines()
+    kept = [l for l in lines if not pat.search(l)]
+    if kept != lines:
+        open(y, "w").writelines(kept)
+        print(f"Removed MultiQC references from {y}")
+PYEOF
 
     # Symlink results/ inside book source so relative paths from notebooks resolve at build time.
     ln -sfn "$(pwd)/results" docs/ampseeker-results/results
@@ -2137,6 +2140,14 @@ task build_report {
     mkdir -p ampseeker-results-export
     cp -r results/ampseeker-results/_build/html/. ampseeker-results-export/
     [ -d results/plots ] && cp -r results/plots ampseeker-results-export/plots || true
+    # Files linked from pages as <a href="../results/...">; jupyter-book doesn't copy raw-HTML link targets.
+    for f in results/qc \
+             results/coverage/amplicon_by_sample_depth.xlsx \
+             results/vcfs/targets/~{dataset}-snps.xlsx results/vcfs/targets/~{dataset}.annot.vcf \
+             results/vcfs/amplicons/~{dataset}-snps.xlsx results/vcfs/amplicons/~{dataset}.annot.vcf \
+             results/ag-vampir/aims/taxon_aims.tsv; do
+      [ -e "$f" ] && cp -r --parents "$f" ampseeker-results-export/ || true
+    done
     tar -czf ampseeker-results-site.tar.gz -C ampseeker-results-export .
 
     # Produce a single self-contained HTML file by inlining all CSS, JS and
